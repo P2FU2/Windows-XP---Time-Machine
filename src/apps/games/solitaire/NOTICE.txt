@@ -1,0 +1,8 @@
+JavaScript Solitaire Game
+Author: Radovan Janjic
+Original: https://github.com/rjanjic/js-solitaire
+Vendored in 98.js: https://github.com/1j01/98/tree/master/programs/js-solitaire
+License: MIT
+
+The game rules, deal flow, drag-and-drop and click-to-move behavior follow js-solitaire.
+Card faces and backs in this project are original drawings. The Windows card spritesheet was not included.

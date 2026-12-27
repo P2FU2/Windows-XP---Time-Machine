@@ -1,0 +1,4 @@
+GEX runtime: AGPL-3.0-only (HeyPuter / @gexemu/runtime).
+Wine: LGPL-2.1-or-later.
+Arquivos obtidos de https://developer.puter.com/labs/wine-web/ e https://github.com/HeyPuter/gex.
+Instaladores de terceiros do demo não são redistribuídos aqui.

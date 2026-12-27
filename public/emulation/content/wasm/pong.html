@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <title>Pong WASM/WebGL</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #081018; color: #d7e6c8; font-family: Tahoma, sans-serif; }
+    canvas { display: block; width: 100%; height: 100%; }
+    p { position: absolute; left: 8px; top: 8px; margin: 0; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <p>Jogo original WebGL · setas ou W/S · progresso salvo neste navegador</p>
+  <canvas id="c"></canvas>
+  <script>
+    const canvas = document.getElementById('c');
+    const gl = canvas.getContext('webgl');
+    const keys = new Set();
+    const state = JSON.parse(localStorage.getItem('nostalgia-wasm-pong') || '{"left":0,"right":0}');
+    let ball = { x: 0, y: 0, vx: 0.012, vy: 0.009 };
+    let left = 0, right = 0;
+    addEventListener('keydown', (e) => keys.add(e.key));
+    addEventListener('keyup', (e) => keys.delete(e.key));
+    function resize() {
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    addEventListener('resize', resize);
+    resize();
+    const vs = gl.createShader(gl.VERTEX_SHADER);
+    gl.shaderSource(vs, 'attribute vec2 p; void main(){ gl_Position=vec4(p,0.0,1.0);}');
+    gl.compileShader(vs);
+    const fs = gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(fs, 'precision mediump float; uniform vec3 c; void main(){ gl_FragColor=vec4(c,1.0);}');
+    gl.compileShader(fs);
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const color = gl.getUniformLocation(prog, 'c');
+    function rect(x, y, w, h, rgb) {
+      gl.uniform3fv(color, rgb);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([x,y, x+w,y, x,y+h, x+w,y, x+w,y+h, x,y+h]), gl.STREAM_DRAW);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+    function tick() {
+      if (keys.has('w') || keys.has('W') || keys.has('ArrowUp')) left += 0.03;
+      if (keys.has('s') || keys.has('S') || keys.has('ArrowDown')) left -= 0.03;
+      left = Math.max(-0.7, Math.min(0.7, left));
+      right += (ball.y - right) * 0.04;
+      ball.x += ball.vx; ball.y += ball.vy;
+      if (ball.y > 0.95 || ball.y < -0.95) ball.vy *= -1;
+      if (ball.x < -0.86 && Math.abs(ball.y - left) < 0.22) { ball.vx = Math.abs(ball.vx); state.left++; }
+      if (ball.x > 0.86 && Math.abs(ball.y - right) < 0.22) { ball.vx = -Math.abs(ball.vx); state.right++; }
+      if (ball.x < -1 || ball.x > 1) ball = { x: 0, y: 0, vx: 0.012 * (ball.x < 0 ? 1 : -1), vy: 0.009 };
+      localStorage.setItem('nostalgia-wasm-pong', JSON.stringify(state));
+      gl.clearColor(0.03, 0.06, 0.1, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      rect(-0.92, left - 0.18, 0.04, 0.36, [0.6, 0.85, 1]);
+      rect(0.88, right - 0.18, 0.04, 0.36, [1, 0.7, 0.4]);
+      rect(ball.x - 0.02, ball.y - 0.03, 0.04, 0.06, [0.9, 0.95, 0.7]);
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "name": "internet-time-machine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fetch-wine": "python scripts/fetch_wine_web.py"
+  },
+  "dependencies": {
+    "@gexemu/runtime": "^1.0.0",
+    "@ruffle-rs/ruffle": "^0.8.0",
+    "emulators": "^8.5.3",
+    "idb": "^8.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "v86": "^0.5.504",
+    "xash3d-fwgs": "^1.2.2",
+    "xp.css": "^0.2.6",
+    "zustand": "^5.0.9"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.1",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^27.4.0",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^4.0.16"
+  }
+}

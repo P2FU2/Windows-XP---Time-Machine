@@ -1,0 +1,2 @@
+Clippy animations, palette, and sounds extracted from the user-supplied Office 2000 Microsoft Agent file CLIPPIT.ACS.
+Original Office Assistant artwork and audio belong to Microsoft.

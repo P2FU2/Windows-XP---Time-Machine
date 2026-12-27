@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <title>Streaming remoto</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0d12; color: #dce6f5; font-family: Tahoma, sans-serif; }
+    main { padding: 16px; max-width: 640px; }
+    code { color: #9cf; }
+    video { width: 100%; background: #000; min-height: 180px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Adaptador de streaming</h1>
+    <p>Esta janela prepara a execução de jogos em servidor remoto. O cliente local só recebe o vídeo e envia teclado, mouse e gamepad.</p>
+    <p>Contrato: <code>RTCPeerConnection</code> + canal de input. Nenhum servidor de streaming está ligado nesta instalação.</p>
+    <video id="v" playsinline muted></video>
+    <p id="s">Estado: aguardando URL de sessão remota.</p>
+  </main>
+  <script>
+    const status = document.getElementById('s');
+    const params = new URLSearchParams(location.search);
+    const session = params.get('session');
+    if (!session) {
+      status.textContent = 'Estado: pronto para receber uma sessão. Informe session= na URL quando o servidor existir.';
+    } else if (!window.RTCPeerConnection) {
+      status.textContent = 'Estado: este navegador não oferece WebRTC.';
+    } else {
+      const pc = new RTCPeerConnection();
+      pc.ontrack = (event) => { document.getElementById('v').srcObject = event.streams[0]; };
+      status.textContent = 'Estado: adaptador WebRTC criado para a sessão ' + session + '. Falta o sinalizador remoto.';
+      window.nostalgiaStream = { pc, sendInput(payload) { return payload; } };
+    }
+  </script>
+</body>
+</html>

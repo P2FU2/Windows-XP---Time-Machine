@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <title>Clique original</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #102018; color: #e8f6d8; font-family: Tahoma, sans-serif; display: grid; place-items: center; }
+    button { font-size: 22px; padding: 12px 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Clique original</h1>
+    <p>Aplicação local incorporada em iframe. Conteúdo original da simulação.</p>
+    <button id="b">Cliques: 0</button>
+  </main>
+  <script>
+    const key = 'nostalgia-iframe-clicks';
+    let n = Number(localStorage.getItem(key) || '0');
+    const b = document.getElementById('b');
+    const draw = () => { b.textContent = 'Cliques: ' + n; };
+    b.onclick = () => { n += 1; localStorage.setItem(key, String(n)); draw(); };
+    draw();
+  </script>
+</body>
+</html>

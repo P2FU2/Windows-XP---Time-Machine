@@ -1,0 +1,236 @@
+.js-solitaire {
+  --card-width: 71px;
+  --card-height: 96px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: #008000;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.js-solitaire .size-limit {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.js-solitaire .card {
+  width: var(--card-width);
+  height: var(--card-height);
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  user-select: none;
+}
+
+.js-solitaire .card--back {
+  background:
+    linear-gradient(135deg, #1d4f91 25%, transparent 25%) -8px 0 / 16px 16px,
+    linear-gradient(225deg, #1d4f91 25%, transparent 25%) -8px 0 / 16px 16px,
+    linear-gradient(315deg, #1d4f91 25%, transparent 25%) 0 0 / 16px 16px,
+    linear-gradient(45deg, #1d4f91 25%, #c9a227 25%) 0 0 / 16px 16px;
+  border-color: #0d2a52;
+}
+
+.js-solitaire .card--back > .card-corner,
+.js-solitaire .card--back > .card-pip,
+.js-solitaire .card--back > .card-court {
+  display: none;
+}
+
+.js-solitaire .card--front {
+  cursor: pointer;
+}
+
+.js-solitaire .card--front.red {
+  color: #c41212;
+}
+
+.js-solitaire .card-corner {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font: 700 12px Tahoma, sans-serif;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.js-solitaire .card-corner.bottom {
+  top: auto;
+  left: auto;
+  right: 4px;
+  bottom: 3px;
+  transform: rotate(180deg);
+}
+
+.js-solitaire .card-pip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.js-solitaire .card-court {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 22px;
+  bottom: 22px;
+  border: 1px solid currentColor;
+  display: grid;
+  place-items: center;
+  font: 700 22px "Times New Roman", serif;
+  background: linear-gradient(#fff8dc, #f3e2a8);
+}
+
+.js-solitaire .card--moving {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.js-solitaire .deck__pile {
+  flex-shrink: 0;
+  position: relative;
+  width: var(--card-width);
+  height: var(--card-height);
+  cursor: pointer;
+  border: 1px solid #b7e0b7;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.js-solitaire .deck__pile::after {
+  content: "";
+  position: absolute;
+  inset: 28px 16px;
+  border: 3px solid #d8f0d8;
+  border-radius: 50%;
+}
+
+.js-solitaire .deck__pile .card + .card {
+  margin-top: 1px;
+  margin-left: 2px;
+}
+
+.js-solitaire .deck__pile .card + .card + .card {
+  margin-left: 4px;
+  margin-top: 2px;
+}
+
+.js-solitaire .deck__deal {
+  position: relative;
+  width: calc(var(--card-width) + 28px);
+  height: var(--card-height);
+}
+
+.js-solitaire .deck__deal .card:last-child:not(:first-child) {
+  left: 28px;
+  top: 2px;
+}
+
+.js-solitaire .deck__deal .card:nth-last-child(2):not(:first-child) {
+  left: 14px;
+  top: 1px;
+}
+
+.js-solitaire .deck__deal .card:first-child + .card:last-child {
+  left: 14px;
+  top: 1px;
+}
+
+.js-solitaire .upper {
+  display: flex;
+  padding-top: 5px;
+  justify-content: space-evenly;
+}
+
+.js-solitaire .upper__spacer {
+  width: var(--card-width);
+}
+
+.js-solitaire .board-deck {
+  display: flex;
+  padding-top: 6px;
+  justify-content: space-evenly;
+}
+
+.js-solitaire .board-deck .card--front > .card--front {
+  top: 15px;
+}
+
+.js-solitaire .board-deck .card--back > .card--front,
+.js-solitaire .board-deck .card--back > .card--back {
+  top: 3px;
+}
+
+.js-solitaire .seven,
+.js-solitaire .aces {
+  position: relative;
+  width: var(--card-width);
+  height: var(--card-height);
+  border: 1px solid #b7e0b7;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background: rgba(0, 70, 0, 0.25);
+}
+
+.js-solitaire .finish-dest {
+  box-shadow: 0 0 0 1px #03ffff;
+  border-radius: 4px;
+}
+
+.js-solitaire .solitaire-win-card {
+  position: absolute;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.app-solitaire {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #008000;
+}
+
+.app-solitaire .menu-bar {
+  flex: 0 0 auto;
+}
+
+.solitaire-about {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  width: 280px;
+  padding: 12px;
+  background: #ece9d8;
+  border: 1px solid #0831d9;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.35);
+  color: #000;
+}
+
+.solitaire-about p {
+  margin: 0 0 8px;
+}
+
+.solitaire-about button {
+  min-width: 72px;
+}

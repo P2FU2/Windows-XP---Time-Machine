@@ -1,0 +1,6 @@
+Ícones do Painel de controle extraídos do Windows XP High Resolution Icon Pack
+de marchmountain, o mesmo pacote CC0 já usado nos ícones do shell.
+
+Fonte: https://github.com/marchmountain/-Windows-XP-High-Resolution-Icon-Pack
+Licença: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/

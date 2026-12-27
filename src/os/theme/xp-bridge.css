@@ -1,0 +1,579 @@
+html, body, #root {
+  font-family: "Pixelated MS Sans Serif", Tahoma, "Trebuchet MS", sans-serif;
+}
+
+html[data-os="retro-xp"],
+html[data-os="retro-xp"] body,
+html[data-os="retro-xp"] button,
+html[data-os="retro-xp"] input,
+html[data-os="retro-xp"] select,
+html[data-os="retro-xp"] textarea {
+  font-family: "Pixelated MS Sans Serif", Tahoma, sans-serif;
+  font-size: 11px;
+}
+
+h1, h2, h3, h4 {
+  font-size: revert;
+  font-weight: revert;
+}
+
+.os-window.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 3px;
+  overflow: hidden;
+  background: #ece9d8;
+  border: 0;
+}
+
+.os-window.window .title-bar {
+  flex: 0 0 auto;
+  height: 25px;
+  user-select: none;
+}
+
+/* XP.css pinta minimizar, maximizar, restaurar, ajuda e fechar pelo aria-label em inglês. */
+.os-window.window .title-bar-controls button,
+.dialog.window .title-bar-controls button,
+.setup-card.window .title-bar-controls button,
+.run-dialog.window .title-bar-controls button,
+.shutdown-dialog.window .title-bar-controls button {
+  background-repeat: no-repeat;
+  background-position: 50%;
+  box-shadow: none;
+  border: none;
+}
+
+.os-window.window .title-bar-text {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.os-window.window .title-bar-text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.os-window.window .window-body.win-body {
+  margin: 0 3px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #ece9d8;
+}
+
+.os-window.window .window-body.win-body:has(.app-solitaire),
+.os-window.window .window-body.win-body:has(.app-xp-game) {
+  overflow: hidden;
+  background: #008000;
+  margin: 0 3px 3px;
+}
+
+.os-window.window .window-body.win-body:has(.app-pinball) {
+  overflow: hidden;
+  background: #102044;
+  margin: 0 3px 3px;
+}
+
+.os-window.window .window-body.win-body:has(.ie-window),
+.os-window.window .window-body.win-body:has(.cpl),
+.os-window.window .window-body.win-body:has(.app-prompt),
+.os-window.window .window-body.win-body:has(.emu-player),
+.os-window.window .window-body.win-body:has(.emu-library) {
+  overflow: hidden;
+  margin: 0 3px 3px;
+  background: #000;
+}
+
+.os-window.window .window-body.win-body:has(.wmp) {
+  overflow: hidden;
+  margin: 0 3px 3px;
+  background: #3d6ea5;
+}
+
+.os-window.window .window-body.win-body:has(.user-accounts) {
+  overflow: hidden;
+  margin: 0 3px 3px;
+  background: #fff;
+}
+
+.os-window.window .window-body.win-body:has(.mine-xp) {
+  overflow: hidden;
+  margin: 0 3px 3px;
+  background: #c0c0c0;
+}
+
+.os-window.window .window-body.win-body:has(.app-calc) {
+  overflow: hidden;
+  margin: 0 3px 3px;
+  background: #ece9d8;
+}
+
+.os-window.window .window-body.win-body:has(.app-notepad) {
+  overflow: hidden;
+  margin: 0 3px 3px;
+  background: #fff;
+}
+
+.os-window.window .window-body.win-body:has(.paint-xp) {
+  overflow: hidden;
+  margin: 0 3px 3px;
+  background: #ece9d8;
+}
+
+.os-window.window.inactive .title-bar {
+  background: linear-gradient(#9db9eb, #7a96df 45%, #6b86c9);
+  text-shadow: none;
+}
+
+.dialog.window,
+.setup-card.window,
+.run-dialog.window,
+.shutdown-dialog.window {
+  padding: 0 0 3px;
+  background: #ece9d8;
+}
+
+.dialog.window .window-body,
+.setup-card.window .window-body,
+.run-dialog.window .window-body,
+.shutdown-dialog.window .window-body {
+  margin: 8px;
+}
+
+.setup-card.window {
+  width: min(720px, 92vw);
+  color: #000;
+}
+
+.setup-card.window h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.desk-icon,
+.start-btn,
+.quick-launch button,
+.ql-overflow,
+.task-windows button,
+.tray button,
+.start-menu button,
+.context-menu button,
+.lang-bar-menu button,
+.menu-bar button,
+.menu-drop button,
+.xp-explorer-toolbar button,
+.xp-places button,
+.cpl-categories button,
+.cpl-task-list button,
+.cpl-icon-grid button,
+.cpl-folders button,
+.xp-drive-grid button,
+.xp-folder-tree button,
+.companion-balloon li button,
+.companion-link,
+.companion-result,
+.calc-grid button,
+.calc-key,
+.calc-keys button,
+.calc-sci-row button,
+.notepad-file-list button,
+.mine-grid button,
+.memory-grid button,
+.peg-grid button,
+.wall-grid button,
+.avatar-grid button,
+.circulo-top button,
+.elo-row,
+.msn-row,
+.msn-group,
+.msn-tool,
+.msn-emote,
+.msn-menu button,
+.msn-drop button,
+.icq-clear,
+.oe-link,
+.wmp button,
+.wmp-about button,
+.wmp-dialog button,
+.paint-tool-grid button,
+.paint-options button,
+.paint-palette button,
+.paint-trans button,
+.paint-handle,
+.ie-tool,
+.ie-links button,
+.ie-go,
+.ie-explorer header button,
+.ie-explorer-list button,
+.ie-explorer-actions button,
+.mine-face,
+.mine-xp .mine-grid button,
+.busca-classic button,
+.ie-home-favs button,
+.display-tabs button,
+.display-wall-list button {
+  min-width: 0;
+  min-height: 0;
+}
+
+.display-tabs button {
+  border: 1px solid #919b9c !important;
+  border-bottom: 0 !important;
+  border-radius: 3px 3px 0 0 !important;
+  background: linear-gradient(#f7f6ef, #e4e1d4) !important;
+  box-shadow: none !important;
+  padding: 4px 7px 3px !important;
+  white-space: nowrap !important;
+}
+
+.display-tabs button.active {
+  background: #ece9d8 !important;
+}
+
+.calc-grid button,
+.calc-key,
+.calc-keys button,
+.calc-sci-row button,
+.notepad-file-list button,
+.mine-grid button,
+.memory-grid button,
+.peg-grid button {
+  padding: 0;
+}
+
+.app-calc .calc-key {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: 1px solid #003c74 !important;
+  border-radius: 3px !important;
+  background: linear-gradient(#ffffff, #f4f2ea 38%, #e4e0d0 72%, #d4d0c0) !important;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #b0aa98 !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  font-family: Tahoma, 'MS Sans Serif', sans-serif !important;
+}
+.app-calc .calc-key.red { color: #c00000 !important; }
+.app-calc .calc-key.blue { color: #0000c0 !important; }
+.app-calc .calc-key.blank { color: transparent !important; }
+.app-calc .calc-key:active {
+  background: #d8d4c4 !important;
+  box-shadow: inset 1px 1px 2px #808080 !important;
+}
+
+.desk-icon,
+.start-menu button,
+.context-menu button,
+.lang-bar-menu button,
+.menu-bar button,
+.menu-drop button,
+.xp-explorer-toolbar button,
+.xp-places button,
+.cpl-categories button,
+.cpl-task-list button,
+.cpl-icon-grid button,
+.cpl-folders button,
+.xp-drive-grid button,
+.xp-folder-tree button,
+.companion-balloon li button,
+.companion-link,
+.companion-result,
+.elo-row,
+.msn-row,
+.msn-group,
+.msn-tool,
+.msn-emote,
+.msn-menu button,
+.msn-drop button,
+.oe-link {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.desk-icon:focus,
+.desk-icon:focus-visible,
+.desk-icon:hover,
+.start-menu button:hover,
+.context-menu button:hover,
+.lang-bar-menu button:hover,
+.menu-bar button:hover,
+.menu-drop button:hover,
+.xp-explorer-toolbar button:hover,
+.xp-places button:hover,
+.cpl-categories button:hover,
+.cpl-task-list button:hover,
+.cpl-icon-grid button:hover,
+.cpl-folders button:hover,
+.cpl-categories button:not(:disabled):hover,
+.cpl-task-list button:not(:disabled):hover,
+.cpl-icon-grid button:not(:disabled):hover,
+.cpl-folders button:not(:disabled):hover,
+.xp-drive-grid button:hover,
+.companion-result:hover,
+.elo-row:hover,
+.msn-row:hover,
+.msn-group:hover,
+.msn-tool:hover,
+.msn-emote:hover,
+.msn-menu button:hover,
+.msn-drop button:hover {
+  box-shadow: none;
+}
+
+button.desk-icon,
+button.desk-icon:hover,
+button.desk-icon:focus,
+button.desk-icon:focus-visible,
+button.desk-icon:active,
+button.desk-icon:not(:disabled):hover,
+button.desk-icon:not(:disabled):active,
+button.desk-icon:not(:disabled):focus {
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+
+button.desk-icon.selected,
+button.desk-icon.selected:hover,
+button.desk-icon.selected:focus,
+button.desk-icon.selected:focus-visible,
+button.desk-icon.selected:active,
+button.desk-icon.selected:not(:disabled):hover,
+button.desk-icon.selected:not(:disabled):focus,
+button.desk-icon.selected:not(:disabled):active {
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  background: transparent;
+}
+
+.desk-icon:focus,
+.desk-icon:focus-visible {
+  outline: none;
+}
+
+.desk-icon.selected:focus,
+.desk-icon.selected:focus-visible {
+  outline: none;
+}
+
+.xp-drive-grid button,
+.xp-drive-grid button:hover,
+.xp-drive-grid button:focus,
+.xp-drive-grid button:focus-visible,
+.xp-drive-grid button:active,
+.xp-drive-grid button:not(:disabled):hover,
+.xp-drive-grid button:not(:disabled):focus,
+.xp-drive-grid button:not(:disabled):active,
+.xp-drive-grid button.selected,
+.xp-drive-grid button.selected:hover,
+.xp-drive-grid button.selected:focus,
+.xp-drive-grid button.selected:focus-visible,
+.xp-drive-grid button.selected:active,
+.xp-drive-grid button.selected:not(:disabled):hover,
+.xp-drive-grid button.selected:not(:disabled):focus,
+.xp-drive-grid button.selected:not(:disabled):active {
+  outline: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.xp-drive-grid button.selected,
+.xp-drive-grid button.selected:hover,
+.xp-drive-grid button.selected:focus,
+.xp-drive-grid button.selected:active {
+  background: transparent;
+}
+
+.taskbar button,
+.taskbar button:hover,
+.taskbar button:focus,
+.taskbar button:focus-visible,
+.taskbar button:active,
+.taskbar button:not(:disabled):hover,
+.taskbar button:not(:disabled):focus,
+.taskbar button:not(:disabled):active,
+.quick-launch button,
+.quick-launch button:hover,
+.quick-launch button:focus,
+.quick-launch button:focus-visible,
+.quick-launch button:active,
+.quick-launch button:not(:disabled):hover,
+.quick-launch button:not(:disabled):focus,
+.quick-launch button:not(:disabled):active {
+  outline: none;
+}
+.taskbar.os-retro-xp .start-btn,
+.taskbar.os-retro-xp .quick-launch button,
+.taskbar.os-retro-xp .ql-overflow,
+.taskbar.os-retro-xp .tray button {
+  border: 0 !important;
+  box-shadow: none !important;
+  background-image: none;
+}
+.taskbar.os-retro-xp .ql-grip,
+.taskbar.os-retro-xp .ql-grip-resize {
+  width: 10px !important;
+  height: 24px !important;
+  min-width: 10px !important;
+  background-color: transparent !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='24' shape-rendering='crispEdges'><g fill='%23d7ebff'><rect x='1' y='2' width='1' height='1'/><rect x='5' y='2' width='1' height='1'/><rect x='1' y='5' width='1' height='1'/><rect x='5' y='5' width='1' height='1'/><rect x='1' y='8' width='1' height='1'/><rect x='5' y='8' width='1' height='1'/><rect x='1' y='11' width='1' height='1'/><rect x='5' y='11' width='1' height='1'/><rect x='1' y='14' width='1' height='1'/><rect x='5' y='14' width='1' height='1'/><rect x='1' y='17' width='1' height='1'/><rect x='5' y='17' width='1' height='1'/><rect x='1' y='20' width='1' height='1'/><rect x='5' y='20' width='1' height='1'/></g><g fill='%230b2f78'><rect x='2' y='3' width='1' height='1'/><rect x='6' y='3' width='1' height='1'/><rect x='2' y='6' width='1' height='1'/><rect x='6' y='6' width='1' height='1'/><rect x='2' y='9' width='1' height='1'/><rect x='6' y='9' width='1' height='1'/><rect x='2' y='12' width='1' height='1'/><rect x='6' y='12' width='1' height='1'/><rect x='2' y='15' width='1' height='1'/><rect x='6' y='15' width='1' height='1'/><rect x='2' y='18' width='1' height='1'/><rect x='6' y='18' width='1' height='1'/><rect x='2' y='21' width='1' height='1'/><rect x='6' y='21' width='1' height='1'/></g></svg>") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 8px 24px !important;
+}
+.taskbar.os-retro-xp .start-btn {
+  background: linear-gradient(#3c9a2a 0%, #2f8a1c 8%, #3d9c28 40%, #2d7d16 88%, #246412 100%) !important;
+  box-shadow: inset 0 1px 0 #7dce55, 1px 0 1px rgba(0,0,0,.35) !important;
+}
+.taskbar.os-retro-xp .task-windows button {
+  border: 1px solid #0e3c9a !important;
+  border-radius: 3px !important;
+  background: linear-gradient(#3c81f3, #245edb 45%, #1941a5) !important;
+  color: #fff !important;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.35) !important;
+}
+.taskbar.os-retro-xp .task-windows button.active {
+  background: linear-gradient(#1b4fb8, #163f96) !important;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,.35) !important;
+}
+.ie-explorer-list button,
+.ie-explorer-list button:hover,
+.ie-explorer-list button:focus,
+.ie-explorer-list button:active {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.ie-explorer-list button:hover {
+  background: #316ac5 !important;
+  color: #fff !important;
+}
+
+html[data-os="retro-7"] body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 12px;
+  color: #102033;
+}
+
+html[data-os="retro-7"] button {
+  min-width: 0;
+  min-height: 0;
+  padding: 2px 8px;
+  border: 1px solid #8aa4c4;
+  border-radius: 0;
+  background: #f3f6fb;
+  box-shadow: none;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 12px;
+}
+
+html[data-os="retro-7"] button:hover,
+html[data-os="retro-7"] button:focus,
+html[data-os="retro-7"] button:active {
+  box-shadow: none;
+}
+
+html[data-os="retro-7"] input,
+html[data-os="retro-7"] select,
+html[data-os="retro-7"] textarea {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 12px;
+  border: 1px solid #8aa4c4;
+  background: #fff;
+  box-shadow: none;
+}
+
+html[data-os="retro-7"] input[type="checkbox"],
+html[data-os="retro-7"] input[type="radio"] {
+  appearance: auto;
+  -webkit-appearance: auto;
+  opacity: 1;
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0 4px 0 0;
+}
+
+html[data-os="retro-7"] input[type="checkbox"] + label,
+html[data-os="retro-7"] input[type="radio"] + label {
+  margin-left: 0;
+}
+
+html[data-os="retro-7"] input[type="checkbox"] + label::before,
+html[data-os="retro-7"] input[type="radio"] + label::before,
+html[data-os="retro-7"] input[type="checkbox"] + label::after,
+html[data-os="retro-7"] input[type="radio"] + label::after {
+  content: none;
+}
+
+html[data-os="retro-7"] ::-webkit-scrollbar {
+  width: auto;
+}
+
+.clippy-actor,
+.clippy-actor:hover,
+.clippy-actor:focus,
+.clippy-actor:focus-visible,
+.clippy-actor:active,
+.clippy-bulb,
+.clippy-bulb:hover,
+.clippy-bulb:focus,
+.clippy-bulb:focus-visible,
+.clippy-bulb:active {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+}
+
+.os-window.window:has(.bearshare-v8) {
+  padding: 0;
+  background: #2a2118;
+}
+.os-window.window:has(.bearshare-v8) > .title-bar {
+  display: none;
+}
+.os-window.window .window-body.win-body:has(.bearshare-v8) {
+  margin: 0;
+  overflow: hidden;
+  background: #2a2118;
+}
+.os-window.window .bearshare-v8 button,
+.os-window.window .bearshare-v8 input,
+.os-window.window .bearshare-v8 select {
+  font-family: Tahoma, "MS Sans Serif", sans-serif;
+}
+.os-window.window .bearshare-v8 .menu-bar button {
+  min-width: 0;
+  min-height: 0;
+  padding: 2px 7px;
+  background: transparent;
+  box-shadow: none;
+  color: #efe6d8;
+}
+.os-window.window .bearshare-v8 button {
+  min-width: 0;
+  min-height: 0;
+  box-shadow: none;
+}
+.os-window.window .bearshare-v8 .bs8-mainfoot button {
+  min-height: 22px;
+  padding: 2px 10px;
+}
+.os-window.window .bearshare-v8 .bs8-caption button {
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+  padding: 0;
+}

@@ -1,0 +1,7 @@
+Windows XP High Resolution Icon Pack
+Author: marchmountain
+Source: https://github.com/marchmountain/-Windows-XP-High-Resolution-Icon-Pack
+License: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+These PNG files were resized from the pack supplied for this project.

@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "policy": "Motores e arquivos de jogos ficam separados. O produto só inclui conteúdo original ou enviado pelo usuário.",
+  "integrations": [
+    {
+      "id": "jsdos",
+      "component": "emulators / JS-DOS 8.5.3",
+      "license": "GPL-2.0",
+      "origin": "https://github.com/js-dos/emulators",
+      "hosted": "/emulation/engines/jsdos/",
+      "files": ["emulators.js", "wdosbox.js", "wdosbox.wasm", "wlibzip.js", "wlibzip.wasm", "LICENSE"],
+      "notes": "Carregado sob demanda em iframe isolado. Nenhum jogo comercial da DOSBox é distribuído."
+    },
+    {
+      "id": "emulatorjs",
+      "component": "EmulatorJS 4.2.3 estável",
+      "license": "GPL-3.0",
+      "origin": "https://github.com/EmulatorJS/EmulatorJS",
+      "hosted": "/emulation/engines/emulatorjs/",
+      "files": ["loader.js", "emulator.min.js", "emulator.min.css", "cores/fceumm-wasm.data", "cores/snes9x-wasm.data", "cores/mgba-wasm.data", "LICENSE"],
+      "notes": "Núcleos RetroArch empacotados pelo EmulatorJS. ROMs comerciais não acompanham o produto."
+    },
+    {
+      "id": "ruffle",
+      "component": "Ruffle 0.8.0",
+      "license": "MIT OR Apache-2.0",
+      "origin": "https://github.com/ruffle-rs/ruffle",
+      "hosted": "/emulation/engines/ruffle/",
+      "files": ["ruffle.js", "ruffle_web_bg.QDRSAAAZ.wasm", "ruffle_web-wasm_mvp_bg.UMWKJ7EM.wasm", "LICENSE_MIT", "LICENSE_APACHE"],
+      "notes": "Reproduz SWF autorizado ou enviado pelo usuário. O plugin Adobe Flash não é redistribuído."
+    },
+    {
+      "id": "v86",
+      "component": "v86 0.5.504",
+      "license": "BSD-2-Clause",
+      "origin": "https://github.com/copy/v86",
+      "hosted": "/emulation/engines/v86/",
+      "files": ["libv86.js", "v86.wasm", "v86-fallback.wasm", "seabios.bin", "vgabios.bin", "LICENSE"],
+      "notes": "SeaBIOS e VGA BIOS vêm do projeto v86/SeaBIOS. Imagens de Windows ou outros sistemas proprietários não são incluídas."
+    },
+    {
+      "id": "reactos",
+      "component": "ReactOS para v86",
+      "license": "GPL-2.0",
+      "origin": "https://reactos.org/",
+      "hosted": "/emulation/os/reactos/",
+      "files": ["reactos-v3 disk chunks", "reactos_state-v3.bin.zst"],
+      "notes": "Sistema livre usado para iniciar CDs instaladores Windows enviados pelo usuário. A imagem é a publicada pelo projeto v86 em i.copy.sh e é servida sob demanda, sem Windows da Microsoft."
+    },
+    {
+      "id": "seabios",
+      "component": "SeaBIOS",
+      "license": "LGPL-3.0",
+      "origin": "https://www.seabios.org/",
+      "hosted": "/emulation/engines/v86/seabios.bin",
+      "files": ["seabios.bin", "vgabios.bin"],
+      "notes": "Firmware aberto usado pelo v86 para iniciar um PC compatível."
+    },
+    {
+      "id": "wasm",
+      "component": "Jogos WebAssembly / WebGL do projeto",
+      "license": "original-project",
+      "origin": "Internet Time Machine",
+      "hosted": "/emulation/content/wasm/",
+      "files": ["pong.html"],
+      "notes": "Portes de navegador entram por URL no catálogo JSON."
+    },
+    {
+      "id": "iframe",
+      "component": "Aplicações incorporáveis",
+      "license": "original-project",
+      "origin": "Internet Time Machine",
+      "hosted": "/emulation/content/iframe/",
+      "files": ["click.html"],
+      "notes": "Só incorpora origens autorizadas ou páginas locais. O iframe usa sandbox."
+    },
+    {
+      "id": "stream",
+      "component": "Adaptador de streaming remoto",
+      "license": "original-project",
+      "origin": "Internet Time Machine",
+      "hosted": "/emulation/content/iframe/stream.html",
+      "files": ["stream.html"],
+      "notes": "Prepara WebRTC para um servidor futuro. Nenhum jogo remoto é executado nesta instalação."
+    },
+    {
+      "id": "wc3-wasm",
+      "component": "wc3-wasm wc3-web v0.1.0",
+      "license": "MIT",
+      "origin": "https://github.com/rgnv/wc3-wasm",
+      "hosted": "/emulation/engines/wc3-wasm/",
+      "files": ["index.html", "openwarcraft3.js", "openwarcraft3.wasm", "openwarcraft3.data", "wc3-input.js", "LICENSE", "NOTICE.md"],
+      "notes": "Motor e cliente do navegador, sem dados de Warcraft III. O usuário anexa o espelho extraído da própria instalação."
+    },
+    {
+      "id": "webxash",
+      "component": "xash3d-fwgs 1.2.2",
+      "license": "MIT",
+      "origin": "https://github.com/yohimik/webxash3d-fwgs",
+      "hosted": "/emulation/engines/webxash/",
+      "files": ["xash.wasm", "xash3d.js", "libmenu.wasm", "filesystem_stdio.wasm", "libref_webgl2.wasm"],
+      "notes": "Motor GoldSrc em WebAssembly. Half-Life e Counter-Strike exigem os arquivos da instalação do usuário. Os pacotes de cliente hlsdk-portable e cs16-client não estavam publicados no npm nesta data."
+    },
+    {
+      "id": "diabloweb",
+      "component": "DiabloWeb",
+      "license": "não redistribuído",
+      "origin": "https://github.com/d07RiV/diabloweb",
+      "hosted": "",
+      "files": [],
+      "notes": "O frontend não publica licença. O adaptador existe e aceita MPQ da cópia do usuário, sem hospedar o motor."
+    },
+    {
+      "id": "openlara",
+      "component": "OpenLara",
+      "license": "BSD-2-Clause",
+      "origin": "https://github.com/XProger/OpenLara",
+      "hosted": "",
+      "files": [],
+      "notes": "O código do motor é BSD. O build web oficial inclui dados de Tomb Raider e não foi incorporado."
+    },
+    {
+      "id": "most-wanted",
+      "component": "Most Wanted Recomp",
+      "license": "experimental",
+      "origin": "https://github.com/veritr1x/nfsmw-recomp",
+      "hosted": "",
+      "files": [],
+      "notes": "Recompilação experimental. Sem licença conferida para redistribuir o build. O fallback é streaming com host autorizado."
+    }
+  ]
+}
